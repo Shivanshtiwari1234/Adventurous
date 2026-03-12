@@ -1,12 +1,16 @@
 import static org.lwjgl.glfw.GLFW.*;
-import static org.lwjgl.opengl.GL11.*;
 
 public class Camera {
 
-    public float x = 8, y = 6, z = 20;
-    float speed = 0.3f;
+    final float COS = 0.7071f;
+    final float SIN = 0.7071f;
 
-    public void update(long window) {
+    float x = 8f;
+    float y = 0f;
+    float z = 8f;
+    float speed = 0.15f;
+
+    void update(long window) {
         if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) z -= speed;
         if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) z += speed;
         if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) x -= speed;
@@ -15,9 +19,20 @@ public class Camera {
         if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) y += speed;
     }
 
-    public void applyView() {
-        glRotatef(35, 1, 0, 0);   // iso-like angle
-        glRotatef(45, 0, 1, 0);
-        glTranslatef(-x, -y, -z);
+    float isoX(float wx, float wz) {
+        return (wx - x - (wz - z)) * COS;
+    }
+
+    float isoY(float wx, float wy, float wz) {
+        return (wx - x + wz - z) * SIN - (wy - y);
+    }
+
+    // Inverse isometric (screen -> world)
+    float worldX(float sx, float sy) {
+        return (sx / COS + sy / SIN) / 2f + x;
+    }
+
+    float worldZ(float sx, float sy) {
+        return (sy / SIN - sx / COS) / 2f + z;
     }
 }
