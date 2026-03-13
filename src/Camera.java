@@ -2,8 +2,8 @@ import static org.lwjgl.glfw.GLFW.*;
 
 public class Camera {
 
-    final float COS = 0.7071f;
-    final float SIN = 0.7071f;
+    final float COS = 0.8660254f;
+    final float SIN = 0.5f;
 
     float x = 8f;
     float y = 0f;

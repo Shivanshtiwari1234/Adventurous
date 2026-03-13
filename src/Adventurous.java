@@ -8,6 +8,8 @@ public class Adventurous {
     Renderer renderer;
     Camera camera;
     Chunk chunk;
+    boolean cursorLocked = true;
+    int lastEsc = GLFW_RELEASE;
 
     public static void main(String[] args) {
         new Adventurous().run();
@@ -25,6 +27,7 @@ public class Adventurous {
         window = glfwCreateWindow(1280, 720, "Adventurous (Isometric Picking)", 0, 0);
         glfwMakeContextCurrent(window);
         glfwSwapInterval(1);
+        glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
         GL.createCapabilities();
 
@@ -32,6 +35,7 @@ public class Adventurous {
         glEnable(GL_DEPTH_TEST);
 
         renderer = new Renderer();
+        renderer.init();
         camera = new Camera();
         chunk = new Chunk();
     }
@@ -44,6 +48,16 @@ public class Adventurous {
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
             camera.update(window);
+            int esc = glfwGetKey(window, GLFW_KEY_ESCAPE);
+            if (esc == GLFW_PRESS && lastEsc == GLFW_RELEASE) {
+                cursorLocked = !cursorLocked;
+                glfwSetInputMode(
+                    window,
+                    GLFW_CURSOR,
+                    cursorLocked ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL
+                );
+            }
+            lastEsc = esc;
 
             glfwGetCursorPos(window, mx, my);
 
@@ -56,6 +70,7 @@ public class Adventurous {
             renderer.begin(camera);
             chunk.render(renderer);
             renderer.end();
+            renderer.crosshair(0f, 0f);
 
             glfwSwapBuffers(window);
             glfwPollEvents();

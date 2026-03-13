@@ -6,8 +6,11 @@ public class Chunk {
     int selectedZ = -1;
 
     void render(Renderer r) {
-        for (int z = SIZE - 1; z >= 0; z--) {
-            for (int x = 0; x < SIZE; x++) {
+        for (int sum = (SIZE - 1) * 2; sum >= 0; sum--) {
+            int xStart = Math.max(0, sum - (SIZE - 1));
+            int xEnd = Math.min(SIZE - 1, sum);
+            for (int x = xStart; x <= xEnd; x++) {
+                int z = sum - x;
                 boolean selected = (x == selectedX && z == selectedZ);
                 r.cube(x, 0, z, selected);
             }
