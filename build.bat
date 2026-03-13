@@ -1,12 +1,10 @@
 @echo off
 setlocal
 
-set ROOT=%~dp0
-
 javac ^
--cp "%ROOT%lib\*" ^
--d "%ROOT%out" ^
-"%ROOT%src\*.java"
+-cp lib\* ^
+-d out ^
+src\*.java
 
 if errorlevel 1 (
     echo BUILD FAILED
