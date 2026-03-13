@@ -1,4 +1,4 @@
 build.bat
 deploy.bat
-out/
+*.class
 lib/
